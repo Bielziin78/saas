@@ -6,17 +6,17 @@ const SUPABASE_URL = 'https://dvnljvqbnhhbfaapuffk.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR2bmxqdnFibmhoYmZhYXB1ZmZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIxODM0MzIsImV4cCI6MjA4Nzc1OTQzMn0.PgJ_i5wgXqxuGJuxCDibL-Hk6VzQi464qSx6HoWWsTo';
 
 // Inicializar cliente (verificamos se a biblioteca foi carregada antes)
-let supabase = null;
+var supabase = null;
 
-if (typeof window.supabase !== 'undefined') {
-    // Apenas tenta inicializar se os valores não forem os placeholders padrões
-    if (SUPABASE_URL !== 'SUA_URL_AQUI_OU_VARIAVEL_DE_AMBIENTE') {
+if (typeof window.supabase !== 'undefined' && typeof window.supabase.createClient === 'function') {
+    // A biblioteca está presente. Agora tentamos inicializar o cliente.
+    if (SUPABASE_URL && SUPABASE_URL !== 'SUA_URL_AQUI_OU_VARIAVEL_DE_AMBIENTE') {
         supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    } else {
-        console.warn("⚠️ Supabase não configurado. Adicione sua URL e KEY no arquivo js/supabase-config.js. O sistema usará um mock local para testes de interface.");
+        // Garante que o objeto global 'supabase' seja agora a INSTÂNCIA do cliente, não a biblioteca.
+        window.supabase = supabase;
     }
 } else {
-    console.error("Biblioteca do Supabase não foi carregada no HTML.");
+    console.error("Biblioteca do Supabase não foi carregada no HTML ou versão incompatível.");
 }
 
 // Verificação de sessão global - Proteção de rotas e redirecionamentos lógicos
