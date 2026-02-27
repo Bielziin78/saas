@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel | GranaFácil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Supabase JS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="dashboard-body">
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Tela de Carregamento Inicial -->
+    <div id="loader" class="screen-loader">
+        <div class="loader-content">
+            <i class="ph-fill ph-wallet text-neon" style="font-size: 48px; margin-bottom: 16px;"></i>
+            <div class="spinner-xl"><i class="ph ph-spinner-gap spin"></i></div>
+            <p>Carregando seus dados...</p>
+        </div>
+    </div>
+
+    <div class="dashboard-layout hidden" id="dashboard-content">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="logo">
+                    <i class="ph-fill ph-wallet"></i>
+                    <span>GranaFácil</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav" id="sidebarNav">
+                <a href="#dashboard-content" class="nav-item active">
+                    <i class="ph ph-squares-four"></i> Visão Geral
+                </a>
+                <a href="#transactionsSection" class="nav-item">
+                    <i class="ph ph-arrows-left-right"></i> Transações
+                </a>
+                <a href="javascript:void(0)" class="nav-item"
+                    onclick="Toast.info('Em breve', 'A página detalhada de Metas será ativada na Etapa 5!')">
+                    <i class="ph ph-target"></i> Metas
+                </a>
+                <a href="#reportsSection" class="nav-item pro-lock">
+                    <i class="ph ph-chart-pie-slice"></i> Relatórios
+                    <i class="ph-fill ph-lock-key lock-icon"></i>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer" style="flex-direction: column; align-items: stretch; gap: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="user-profile">
+                        <div class="avatar">
+                            <i class="ph ph-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="userDisplayName">Carregando...</span>
+                            <div class="plan-badge free" id="userPlanBadge">FREE</div>
+                        </div>
+                    </div>
+                    <button id="logoutBtn" onclick="AuthUI.logout()" class="btn-logout" title="Sair da conta">
+                        <i class="ph ph-sign-out"></i>
+                    </button>
+                </div>
+                <!-- Progresso / Nível -->
+                <div class="level-badge" id="userLevelBadge" style="margin: 0;">
+                    <i class="ph-fill ph-medal text-warning"></i>
+                    <span id="userLevelName">Iniciante</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar Mobile -->
+            <header class="mobile-header">
+                <div class="logo">
+                    <i class="ph-fill ph-wallet"></i>
+                </div>
+                <button class="menu-toggle"><i class="ph ph-list"></i></button>
+            </header>
+
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="page-title">Olá, <span id="welcomeName">Usuário</span> 👋</h1>
+                    <div class="connection-status" id="dbStatusBadge">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Verificando conexão...</span>
+                    </div>
+                    <p class="page-subtitle text-secondary">Aqui está o resumo do seu dinheiro neste mês.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary glow-effect btn-with-icon" onclick="openTransactionModal()">
+                        <i class="ph ph-plus"></i> Nova Transação
+                    </button>
+                </div>
+            </div>
+
+            <!-- Saldo Master -->
+            <section class="balance-section reveal-fade active">
+                <div class="balance-card">
+                    <div class="balance-header">
+                        <span class="balance-label">Saldo Atual</span>
+                        <button class="btn-icon" id="toggleBalance" aria-label="Ocultar Saldo">
+                            <i class="ph ph-eye"></i>
+                        </button>
+                    </div>
+                    <div class="balance-value-container">
+                        <span class="currency">R$</span>
+                        <h2 class="balance-amount positive" id="mainBalance">0,00</h2>
+                    </div>
+                    <div class="balance-footer">
+                        <span class="trend up"><i class="ph ph-trend-up"></i> +12.5% em relação ao mês passado</span>
+                    </div>
+                    <div class="balance-glow"></div>
+                </div>
+            </section>
+
+            <!-- Cards de Resumo -->
+            <section class="summary-grid">
+                <!-- Entradas -->
+                <div class="summary-card reveal-slide-up delay-1 active">
+                    <div class="summary-icon bg-success-light text-success">
+                        <i class="ph ph-arrow-down-left"></i>
+                    </div>
+                    <div class="summary-details">
+                        <span class="summary-label">Entradas</span>
+                        <h3 class="summary-value positive" id="totalIncomes">R$ 0,00</h3>
+                    </div>
+                </div>
+
+                <!-- Saídas -->
+                <div class="summary-card reveal-slide-up delay-2 active">
+                    <div class="summary-icon bg-danger-light text-danger">
+                        <i class="ph ph-arrow-up-right"></i>
+                    </div>
+                    <div class="summary-details">
+                        <span class="summary-label">Saídas</span>
+                        <h3 class="summary-value negative" id="totalExpenses">R$ 0,00</h3>
+                    </div>
+                </div>
+
+                <!-- Previsão (PRO Feature) -->
+                <div class="summary-card pro-feature-card reveal-slide-up delay-3 active" id="forecastCard">
+                    <!-- Overlay de Bloqueio para FREE -->
+                    <div class="pro-lock-overlay" id="forecastLock">
+                        <i class="ph-fill ph-lock-key"></i>
+                        <span>Exclusivo PRO</span>
+                    </div>
+
+                    <div class="summary-icon bg-primary-light text-primary">
+                        <i class="ph ph-calendar-check"></i>
+                    </div>
+                    <div class="summary-details">
+                        <span class="summary-label">Previsão fim do mês <i
+                                class="ph-fill ph-lightning text-neon text-sm ml-1"></i></span>
+                        <h3 class="summary-value neutral" id="forecastBalance">R$ --,--</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inteligência Financeira (Etapa 4) -->
+            <section class="intelligence-section reveal-slide-up delay-4 active" style="margin-bottom: 32px;">
+                <div class="panel-header mb-4" style="margin-bottom: 16px;">
+                    <h2 class="panel-title" style="display: flex; align-items: center; gap: 8px;">
+                        <i class="ph-fill ph-brain text-primary"></i> Inteligência Financeira
+                    </h2>
+                </div>
+
+                <div class="intelligence-grid">
+                    <!-- Score Financeiro -->
+                    <div class="dashboard-panel score-card" id="scoreCard">
+                        <div class="score-display">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845
+                                      a 15.9155 15.9155 0 0 1 0 31.831
+                                      a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle" id="scoreCirclePath" stroke-dasharray="0, 100" d="M18 2.0845
+                                      a 15.9155 15.9155 0 0 1 0 31.831
+                                      a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                            <div class="score-number" id="scoreValue">0</div>
+                        </div>
+                        <div class="score-info">
+                            <h3 class="summary-label" style="font-size: 1rem;">Seu Score Financeiro</h3>
+                            <p class="score-status" id="scoreStatusText">Calculando...</p>
+                        </div>
+                    </div>
+
+                    <!-- Análise de Comportamento (Insights) -->
+                    <div class="dashboard-panel insight-panel pro-feature-card">
+                        <div class="pro-lock-overlay hidden" id="insightsLock">
+                            <div class="text-center">
+                                <i class="ph-fill ph-lock-key d-block mb-2"></i>
+                                <span>Insights Avançados (PRO)</span>
+                                <a href="upgrade.html" class="btn btn-outline btn-sm"
+                                    style="margin-top: 12px; padding: 6px 16px;">Desbloquear</a>
+                            </div>
+                        </div>
+
+                        <div class="insight-header"
+                            style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                            <i class="ph-fill ph-chart-line-up text-neon" style="font-size: 24px;"></i>
+                            <h4 style="font-weight: 600;">Análise de Comportamento</h4>
+                        </div>
+                        <div class="insight-list" id="insightsList">
+                            <div class="insight-item" style="display: flex; gap: 12px; align-items: start;">
+                                <i class="ph ph-spinner-gap spin text-primary"></i>
+                                <p class="text-secondary text-sm">Analisando seus gastos...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sugestão de Corte -->
+                    <div class="dashboard-panel cut-suggestion-panel pro-feature-card"
+                        style="display: flex; flex-direction: column; justify-content: center; text-align: center;">
+                        <div class="pro-lock-overlay hidden" id="cutLock">
+                            <div class="text-center">
+                                <i class="ph-fill ph-lock-key d-block mb-2"></i>
+                                <span>Simulador (PRO)</span>
+                                <a href="upgrade.html" class="btn btn-outline btn-sm"
+                                    style="margin-top: 12px; padding: 6px 16px;">Desbloquear</a>
+                            </div>
+                        </div>
+
+                        <div class="cut-icon mx-auto mb-3"
+                            style="width: 48px; height: 48px; background: var(--danger-light); color: var(--danger); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 16px auto;">
+                            <i class="ph-fill ph-scissors"></i>
+                        </div>
+                        <h4 style="font-weight: 600; margin-bottom: 8px;">Sugestão de Corte</h4>
+                        <p class="text-secondary text-sm mb-4" id="cutSuggestionText">Descubra quanto economizar
+                            reduzindo excessos no mês.</p>
+                        <button class="btn btn-outline btn-block glow-effect" onclick="openCutSimulatorModal()">Simular
+                            Economia</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Área Inferior: Lista e Widgets -->
+            <div class="dashboard-bottom-grid" id="transactionsSection">
+                <!-- Lista de Transações -->
+                <div class="transactions-container dashboard-panel reveal-slide-up delay-4 active">
+                    <div class="panel-header">
+                        <h3 class="panel-title">Últimas transações</h3>
+                        <a href="#" class="view-all">Ver todas</a>
+                    </div>
+
+                    <div class="transactions-list-wrapper">
+                        <!-- Limite Widget para Free -->
+                        <div class="limit-warning hidden" id="freeLimitWarning">
+                            <div class="limit-bar-bg">
+                                <div class="limit-bar-fill" style="width: 85%;"></div>
+                            </div>
+                            <p class="limit-text">25 de 30 lançamentos gratuitos usados <a href="upgrade.html"
+                                    class="text-neon font-bold ml-2">Fazer Upgrade</a></p>
+                        </div>
+
+                        <div class="transactions-list" id="transactionsList">
+                            <!-- Items serão injetados via JS -->
+                            <div class="empty-state text-center py-8">
+                                <i class="ph ph-receipt text-muted" style="font-size: 48px; margin-bottom: 16px;"></i>
+                                <p class="text-secondary">Nenhuma transação encontrada.</p>
+                                <button class="btn btn-outline btn-sm mt-4" onclick="openTransactionModal()">Adicionar
+                                    primeira transação</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel de Metas/Anti-Dívida -->
+                <div class="widgets-container dashboard-panel reveal-slide-up delay-5 active">
+                    <div class="panel-header">
+                        <h3 class="panel-title">Minha Meta</h3>
+                        <button class="btn-icon"><i class="ph ph-plus"></i></button>
+                    </div>
+
+                    <div class="goal-widget">
+                        <div class="empty-state text-center py-6">
+                            <i class="ph ph-target text-muted" style="font-size: 40px; margin-bottom: 12px;"></i>
+                            <p class="text-secondary text-sm">Você não tem metas ativas.</p>
+                            <button class="btn btn-outline btn-sm mt-3 w-full">Criar Meta de Economia</button>
+                        </div>
+                    </div>
+
+                    <!-- Banner Upgrade (Visível apenas para free) -->
+                    <div class="upgrade-banner mt-6 hidden" id="upgradeBanner">
+                        <div class="upgrade-content">
+                            <h4>Desbloqueie o poder total</h4>
+                            <p>Tenha previsão automática, metas infinitas e plano anti-dívidas.</p>
+                            <a href="upgrade.html" class="btn btn-primary btn-sm btn-block mt-3">Quero ser PRO -
+                                R$15</a>
+                        </div>
+                        <div class="upgrade-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Nova Transação -->
+    <div id="transactionModal" class="modal-overlay hidden">
+        <div class="modal-container dashboard-modal">
+            <button class="modal-close" onclick="closeTransactionModal()"><i class="ph ph-x"></i></button>
+            <h2 class="modal-title">Nova Transação</h2>
+
+            <form id="transactionForm" class="modern-form">
+                <div class="transaction-types">
+                    <label class="type-radio">
+                        <input type="radio" name="transType" value="expense" checked>
+                        <div class="type-btn expense"><i class="ph ph-arrow-up-right"></i> Saída</div>
+                    </label>
+                    <label class="type-radio">
+                        <input type="radio" name="transType" value="income">
+                        <div class="type-btn income"><i class="ph ph-arrow-down-left"></i> Entrada</div>
+                    </label>
+                </div>
+
+                <div class="form-group amount-group">
+                    <span class="currency-prefix">R$</span>
+                    <input type="number" id="transAmount" class="amount-input" placeholder="0,00" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Descrição</label>
+                    <input type="text" id="transDesc" class="form-input" placeholder="Ex: Conta de Luz" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group w-50">
+                        <label class="form-label">Data</label>
+                        <input type="date" id="transDate" class="form-input" required>
+                    </div>
+                    <div class="form-group w-50">
+                        <label class="form-label">Categoria</label>
+                        <select id="transCategory" class="form-input" required>
+                            <option value="moradia">Moradia</option>
+                            <option value="alimentacao">Alimentação</option>
+                            <option value="transporte">Transporte</option>
+                            <option value="saude">Saúde</option>
+                            <option value="lazer">Lazer</option>
+                            <option value="salario">Salário</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg mt-4" id="saveTransBtn">
+                    <span class="btn-text">Salvar Transação</span>
+                    <span class="spinner hidden"><i class="ph ph-spinner-gap spin"></i></span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Limite Atingido (Apenas Free) -->
+    <div id="limitModal" class="modal-overlay hidden">
+        <div class="modal-container dashboard-panel dashboard-modal text-center">
+            <button class="modal-close" onclick="document.getElementById('limitModal').classList.add('hidden')">
+                <i class="ph ph-x"></i>
+            </button>
+
+            <div class="limit-modal-content py-4">
+                <div class="icon-warning-xl mx-auto mb-6 glow-icon-pro">
+                    <i class="ph-fill ph-lightning"></i>
+                </div>
+
+                <h2 class="modal-title mb-3">Liberte seu Potencial</h2>
+                <p class="text-secondary mb-8 px-4">Você atingiu o limite do plano gratuito. Faça o upgrade por apenas
+                    **R$ 15,00** e desbloqueie transações ilimitadas, inteligência financeira e metas infinitas.</p>
+
+                <div class="modal-actions" style="display: flex; flex-direction: column; gap: 12px;">
+                    <a href="upgrade.html" class="btn btn-primary btn-lg btn-block glow-effect">
+                        Quero ser PRO <i class="ph-fill ph-rocket-launch"></i>
+                    </a>
+                    <button class="btn btn-outline btn-block"
+                        onclick="document.getElementById('limitModal').classList.add('hidden')">
+                        Continuar como limitado
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Simulação de Corte (Inteligência) -->
+    <div id="cutModal" class="modal-overlay hidden">
+        <div class="modal-container py-6 px-6">
+            <button class="modal-close" onclick="closeCutSimulatorModal()"><i class="ph ph-x"></i></button>
+            <div class="text-center mb-4">
+                <div class="icon-warning-xl mx-auto mb-4"
+                    style="background: var(--primary-light); color: var(--primary);">
+                    <i class="ph-fill ph-magic-wand"></i>
+                </div>
+                <h2 class="modal-title mb-2">Simulação de Riqueza</h2>
+                <p class="text-secondary">Veja quanto você ganha reduzindo a categoria que mais te suga.</p>
+            </div>
+
+            <div class="dashboard-panel"
+                style="padding: 24px; background: rgba(0,0,0,0.2); text-align: center; margin-bottom: 24px;">
+                <h4 style="margin-bottom: 8px;" id="cutCategoryName">Categoria Mais Cara</h4>
+                <div style="font-size: 2rem; font-weight: bold; color: var(--danger); font-family: var(--font-heading);"
+                    id="cutCategoryCurrent">R$ 0,00</div>
+                <p class="text-secondary text-sm mt-2">Gasto total este mês</p>
+            </div>
+
+            <div class="form-group mb-4">
+                <label class="form-label d-flex justify-content-between">
+                    <span>Defina o Percentual de Corte:</span>
+                    <span id="cutPercentLabel" class="text-neon" style="font-weight: bold;">20%</span>
+                </label>
+                <input type="range" id="cutSlider" class="range-slider w-100 mt-2" min="5" max="50" step="5" value="20"
+                    oninput="updateCutSimulation()">
+            </div>
+
+            <div class="intelligence-grid" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div
+                    style="background: var(--bg-darker); border-radius: 12px; padding: 16px; border: 1px solid var(--border-highlight);">
+                    <p class="text-secondary text-sm">Economia Mensal</p>
+                    <div class="text-success"
+                        style="font-size: 1.2rem; font-weight: bold; font-family: var(--font-heading);"
+                        id="cutMonthSave">+ R$ 0,00</div>
+                </div>
+                <div
+                    style="background: var(--bg-darker); border-radius: 12px; padding: 16px; border: 1px solid var(--border-highlight);">
+                    <p class="text-secondary text-sm">No final de 1 Ano</p>
+                    <div class="text-success"
+                        style="font-size: 1.2rem; font-weight: bold; font-family: var(--font-heading);"
+                        id="cutYearSave">+ R$ 0,00</div>
+                </div>
+            </div>
+
+            <button class="btn btn-outline btn-block mt-4" onclick="closeCutSimulatorModal()">Fechar Analisador</button>
+        </div>
+    </div>
+
+    <!-- Modal de Diagnóstico de Conexão -->
+    <div id="connDiagnosticModal" class="modal hidden" style="z-index: 10001;">
+        <div class="modal-content dashboard-modal" style="max-width: 450px;">
+            <div class="modal-header">
+                <h3 class="text-danger"><i class="ph ph-warning-circle"></i> Alerta de Conexão</h3>
+                <button class="close-modal" onclick="closeConnDiagnostic()">&times;</button>
+            </div>
+            <p class="text-secondary mt-2">Identificamos que seu banco de dados está em <b>Modo Simulação</b>.</p>
+
+            <div class="diagnostic-box mt-4"
+                style="background: rgba(255,100,100,0.05); padding: 16px; border-radius: 12px; border: 1px solid rgba(255,100,100,0.2);">
+                <p class="text-sm" id="diagReason">O protocolo <b>file:///</b> bloqueia scripts externos do Supabase por
+                    segurança.</p>
+            </div>
+
+            <div class="mt-4">
+                <h4 class="text-sm mb-2">Como resolver:</h4>
+                <ul class="text-xs text-muted" style="list-style: none; padding-left: 0;">
+                    <li class="mb-2">✅ Use a extensão <b>Live Server</b> no VS Code.</li>
+                    <li class="mb-2">✅ Ou suba os arquivos para um servidor Real (Netlify/Vercel).</li>
+                    <li class="mb-2">✅ Verifique se sua internet não bloqueia o Supabase.</li>
+                </ul>
+            </div>
+
+            <button class="btn btn-outline btn-block mt-4" onclick="closeConnDiagnostic()">Entendi, Continuar
+                Offline</button>
+            <button class="btn btn-primary btn-block mt-2" onclick="window.location.reload()">Tentar Reconectar</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/auth-ui.js"></script>
+    <script src="../services/auth-middleware.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

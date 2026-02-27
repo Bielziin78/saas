@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upgrade para PRO | GranaFácil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Outfit:wght@500;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/upgrade.css">
+    <link rel="stylesheet" href="../css/modal.css">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Supabase JS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="upgrade-page" style="background-color: var(--bg-dark); min-height: 100vh; overflow-y: auto;">
+    <div id="toast-container" class="toast-container"></div>
+
+
+
+    <!-- Header Simples -->
+    <header class="upgrade-header">
+        <div class="container flex-header">
+            <a href="/pages/dashboard.html" class="btn-back">
+                <i class="ph ph-arrow-left"></i> Voltar ao painel
+            </a>
+            <div class="logo">
+                <i class="ph-fill ph-wallet"></i>
+                <span>GranaFácil</span>
+            </div>
+            <div class="spacer"></div>
+        </div>
+    </header>
+
+    <main class="upgrade-main" style="padding-top: 100px; padding-bottom: 80px; position: relative; z-index: 10;">
+        <div class="container">
+            <div class="upgrade-hero text-center reveal-fade active mb-6">
+                <div class="pro-badge-lg mx-auto mb-4"><i class="ph-fill ph-lightning"></i> PLANOS</div>
+                <h1 class="upgrade-title" style="font-size: 2.5rem; margin-bottom: 12px;">Desbloqueie seu <span
+                        class="text-neon">potencial</span> financeiro</h1>
+                <p class="text-secondary mb-6" style="font-size: 1.1rem;">Escolha o nível de controle que você deseja
+                    ter sobre o seu próprio dinheiro.</p>
+            </div>
+
+            <!-- Replica dos Blocos de Planos da Home -->
+            <div class="pricing-grid mt-6">
+                <!-- Plano Gratuito -->
+                <div class="price-box reveal-slide-up active" style="transition-delay: 0.1s;">
+                    <div class="price-header">
+                        <h3>Básico</h3>
+                        <div class="price-value">Grátis</div>
+                        <p class="price-desc">Para quem quer dar o primeiro passo.</p>
+                    </div>
+                    <ul class="price-features">
+                        <li><i class="ph ph-check text-muted"></i> Até 30 lançamentos por mês</li>
+                        <li><i class="ph ph-check text-muted"></i> Acesso restrito da Inteligência e Análises</li>
+                        <li><i class="ph ph-check text-muted"></i> Layout sem personalização</li>
+                    </ul>
+                    <div class="price-action">
+                        <a href="dashboard.html" class="btn btn-outline btn-block">
+                            Continuar no plano atual
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Plano PRO -->
+                <div class="price-box pro-box reveal-slide-up active"
+                    style="transition-delay: 0.2s; position: relative; z-index: 2;">
+                    <div class="pro-badge">Acesso Total</div>
+                    <div class="price-header">
+                        <h3>PRO <i class="ph-fill ph-lightning"></i></h3>
+                        <div class="price-value">R$ 15,00<span class="price-period">/mês</span></div>
+                        <p class="price-desc">Controle absoluto, inteligente e ilimitado.</p>
+                    </div>
+                    <ul class="price-features">
+                        <li><i class="ph-fill ph-check-circle text-neon"></i> Lançamentos 100% ilimitados</li>
+                        <li><i class="ph-fill ph-check-circle text-neon"></i> Motor Inteligente e Score Financeiro
+                            Avançado</li>
+                        <li><i class="ph-fill ph-check-circle text-neon"></i> Insights Automáticos e Sugestões de Corte
+                        </li>
+                        <li><i class="ph-fill ph-check-circle text-neon"></i> Simulador de Riqueza</li>
+                        <li><i class="ph-fill ph-check-circle text-neon"></i> Níveis de Gamificação Elite</li>
+                        <li><i class="ph-fill ph-check-circle text-neon"></i> Liberação Imediata via Pix</li>
+                    </ul>
+
+                    <div class="price-action mt-4">
+                        <button class="btn btn-primary btn-block btn-lg glow-effect" id="btnCheckout">
+                            Assinar PRO agora
+                        </button>
+                        <p class="secure-text mt-3 text-center text-muted text-sm"
+                            style="font-size: 0.8rem; font-weight: 500;">
+                            <i class="ph-fill ph-lock-key"></i> Compra 100% Segura. Cancele quando quiser.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Brilho no Background -->
+        <div class="pricing-glow background-glow"
+            style="top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.15; z-index: 0;"></div>
+    </main>
+
+
+
+    <!-- Scripts -->
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/auth-ui.js"></script>
+    <script src="../services/auth-middleware.js"></script>
+    <script src="../pages/upgrade.js"></script>
+</body>
+
+</html>

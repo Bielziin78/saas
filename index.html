@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GranaFácil | Controle financeiro simples e inteligente</title>
+    <meta name="description"
+        content="O sistema simples que mostra para onde seu dinheiro está indo e como sair do vermelho com o GranaFácil.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Phosphor Icons for modern look -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <!-- Supabase JS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="home-page">
+    <div id="toast-container" class="toast-container"></div>
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <i class="ph-fill ph-wallet"></i>
+                <span>GranaFácil</span>
+            </div>
+            <div class="nav-links">
+                <a href="#como-funciona">Como funciona</a>
+                <a href="#planos">Planos</a>
+            </div>
+            <div class="nav-actions">
+                <button type="button" class="btn btn-outline" onclick="openAuthModal('login')">Entrar</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openAuthModal('register')">Criar
+                    Conta</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero padding-section">
+            <div class="container hero-container">
+                <h1 class="hero-title reveal-fade">Descubra se seu <span class="text-neon">dinheiro vai acabar</span>
+                    antes do mês terminar.</h1>
+                <p class="hero-subtitle reveal-fade delay-1">O sistema simples que mostra para onde seu dinheiro está
+                    indo e como sair do vermelho.</p>
+                <div class="hero-cta reveal-fade delay-2">
+                    <button type="button" class="btn btn-primary btn-lg glow-effect"
+                        onclick="openAuthModal('register')">Testar grátis agora</button>
+                    <span class="cta-note"><i class="ph ph-shield-check"></i> Sem cartão de crédito. Cancele quando
+                        quiser.</span>
+                </div>
+            </div>
+            <div class="hero-glow background-glow"></div>
+        </section>
+
+        <!-- Seção de Dor -->
+        <section class="pain padding-section bg-darker" id="problemas">
+            <div class="container">
+                <div class="pain-grid">
+                    <div class="pain-card reveal-slide-up">
+                        <div class="icon-box-danger"><i class="ph ph-calendar-x"></i></div>
+                        <p>Chegar no dia 20 e já estar sem dinheiro</p>
+                    </div>
+                    <div class="pain-card reveal-slide-up delay-1">
+                        <div class="icon-box-danger"><i class="ph ph-question"></i></div>
+                        <p>Não saber para onde o dinheiro foi</p>
+                    </div>
+                    <div class="pain-card reveal-slide-up delay-2">
+                        <div class="icon-box-danger"><i class="ph ph-receipt"></i></div>
+                        <p>Pagar contas no desespero</p>
+                    </div>
+                    <div class="pain-card reveal-slide-up delay-3">
+                        <div class="icon-box-danger"><i class="ph ph-arrow-u-up-left"></i></div>
+                        <p>Viver prometendo que mês que vem será diferente</p>
+                    </div>
+                </div>
+                <div class="pain-conclusion reveal-fade delay-4">
+                    <h2>Você não precisa ganhar mais. <br><span class="text-neon">Você precisa de um sistema.</span>
+                    </h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Benefícios -->
+        <section class="benefits padding-section" id="beneficios">
+            <div class="container">
+                <h2 class="section-title reveal-fade">O fim da ansiedade financeira</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-card reveal-slide-up">
+                        <div class="icon-box-success"><i class="ph ph-trend-up"></i></div>
+                        <h3>Previsão automática de saldo</h3>
+                        <p>Saiba exatamente quanto você terá até o fim do mês, baseando-se nos seus gastos.</p>
+                    </div>
+                    <div class="benefit-card reveal-slide-up delay-1">
+                        <div class="icon-box-success"><i class="ph ph-warning-circle"></i></div>
+                        <h3>Alerta de risco de ficar negativo</h3>
+                        <p>Seja avisado antes que o seu saldo fique no vermelho para poder agir a tempo.</p>
+                    </div>
+                    <div class="benefit-card reveal-slide-up delay-2">
+                        <div class="icon-box-success"><i class="ph ph-piggy-bank"></i></div>
+                        <h3>Plano inteligente para dívidas</h3>
+                        <p>Estratégias matemáticas para quitar quem te cobra mais juros primeiro.</p>
+                    </div>
+                    <div class="benefit-card reveal-slide-up delay-3">
+                        <div class="icon-box-success"><i class="ph ph-target"></i></div>
+                        <h3>Metas automáticas</h3>
+                        <p>Separe dinheiro para os seus sonhos de forma invisível e indolor.</p>
+                    </div>
+                    <div class="benefit-card reveal-slide-up delay-4">
+                        <div class="icon-box-success"><i class="ph ph-chart-pie-slice"></i></div>
+                        <h3>Relatórios simples</h3>
+                        <p>Chega de planilhas complexas. Entenda tudo com gráficos fáceis de ler.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Como funciona -->
+        <section class="how-it-works padding-section bg-darker" id="como-funciona">
+            <div class="container">
+                <h2 class="section-title reveal-fade">Como o GranaFácil funciona</h2>
+                <div class="steps-wrapper">
+                    <div class="step-item reveal-slide-right">
+                        <div class="step-number">1</div>
+                        <div class="icon-box-primary"><i class="ph ph-list-plus"></i></div>
+                        <h4>Registre o que<br>entra e sai</h4>
+                    </div>
+                    <div class="step-connector reveal-fade delay-1"></div>
+                    <div class="step-item reveal-slide-right delay-1">
+                        <div class="step-number">2</div>
+                        <div class="icon-box-primary"><i class="ph ph-cpu"></i></div>
+                        <h4>O sistema analisa<br>automaticamente</h4>
+                    </div>
+                    <div class="step-connector reveal-fade delay-2"></div>
+                    <div class="step-item reveal-slide-right delay-2">
+                        <div class="step-number">3</div>
+                        <div class="icon-box-primary"><i class="ph ph-bell-ringing"></i></div>
+                        <h4>Receba alertas antes<br>do problema acontecer</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Planos -->
+        <section class="pricing padding-section" id="planos">
+            <div class="container">
+                <h2 class="section-title reveal-fade">Escolha o seu plano</h2>
+                <div class="pricing-grid">
+                    <!-- Plano Gratuito -->
+                    <div class="price-box reveal-slide-up">
+                        <div class="price-header">
+                            <h3>Básico</h3>
+                            <div class="price-value">Grátis</div>
+                            <p class="price-desc">Para quem quer dar o primeiro passo.</p>
+                        </div>
+                        <ul class="price-features">
+                            <li><i class="ph ph-check text-muted"></i> Até 30 lançamentos por mês</li>
+                            <li><i class="ph ph-check text-muted"></i> 1 meta ativa</li>
+                            <li><i class="ph ph-check text-muted"></i> Recursos limitados</li>
+                        </ul>
+                        <div class="price-action">
+                            <button type="button" class="btn btn-outline btn-block"
+                                onclick="openAuthModal('register', 'free')">Começar grátis</button>
+                        </div>
+                    </div>
+
+                    <!-- Plano PRO -->
+                    <div class="price-box pro-box reveal-slide-up delay-1">
+                        <div class="pro-badge">Mais Escolhido</div>
+                        <div class="price-header">
+                            <h3>PRO <i class="ph-fill ph-lightning"></i></h3>
+                            <div class="price-value">R$15<span class="price-period">/mês</span></div>
+                            <p class="price-desc">Controle absoluto da sua vida financeira.</p>
+                        </div>
+                        <ul class="price-features">
+                            <li><i class="ph-fill ph-check-circle text-neon"></i> Lançamentos ilimitados</li>
+                            <li><i class="ph-fill ph-check-circle text-neon"></i> Previsão de saldo automática</li>
+                            <li><i class="ph-fill ph-check-circle text-neon"></i> Plano anti-dívida</li>
+                            <li><i class="ph-fill ph-check-circle text-neon"></i> Metas ilimitadas</li>
+                            <li><i class="ph-fill ph-check-circle text-neon"></i> Relatórios inteligentes</li>
+                            <li><i class="ph-fill ph-check-circle text-neon"></i> Tema premium</li>
+                            <li><i class="ph-fill ph-check-circle text-neon"></i> Sem anúncios</li>
+                        </ul>
+                        <div class="price-action">
+                            <button type="button" class="btn btn-primary btn-block btn-lg glow-effect"
+                                onclick="window.location.href='https://pay.cakto.com.br/3dcqp9q_786742'">Quero ser
+                                PRO</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pricing-glow background-glow"></div>
+        </section>
+
+        <!-- Seção Final -->
+        <section class="final-cta padding-section">
+            <div class="container final-cta-container reveal-fade">
+                <h2>Se você não controla seu dinheiro, <br><span class="text-neon">ele controla você.</span></h2>
+                <button type="button" class="btn btn-primary btn-lg glow-effect mt-4"
+                    onclick="openAuthModal('register')">Começar agora</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <div class="logo">
+                    <i class="ph-fill ph-wallet"></i>
+                    <span>GranaFácil</span>
+                </div>
+                <p>&copy; 2026 GranaFácil. Todos os direitos reservados.</p>
+            </div>
+            <div class="footer-links">
+                <a href="/termos">Termos de uso</a>
+                <a href="/privacidade">Política de privacidade</a>
+                <a href="/contato">Contato</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal Overlay -->
+    <div id="authModal" class="modal-overlay hidden">
+        <div class="modal-container auth-card">
+            <button class="modal-close" onclick="closeAuthModal()"><i class="ph ph-x"></i></button>
+
+            <div class="auth-header" style="margin-bottom: 24px;">
+                <div class="logo justify-center mb-4">
+                    <i class="ph-fill ph-wallet"></i>
+                    <span>GranaFácil</span>
+                </div>
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Entrar</button>
+                    <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Criar Conta</button>
+                </div>
+            </div>
+
+            <!-- Formulário de Login -->
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail" class="form-label">Email</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-envelope text-muted"></i>
+                        <input type="email" id="email" class="form-input" placeholder="seu@email.com"
+                            value="teste@granafacil.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword" class="form-label">Senha</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-lock text-muted"></i>
+                        <input type="password" id="password" class="form-input" placeholder="Sua senha"
+                            value="grana2026" required>
+                        <button type="button" class="btn-icon toggle-password" aria-label="Mostrar senha">
+                            <i class="ph ph-eye text-muted"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg glow-effect auth-submit-btn"
+                    id="loginBtn">
+                    <span class="btn-text">Entrar</span>
+                    <span class="spinner hidden"><i class="ph ph-spinner-gap spin"></i></span>
+                </button>
+
+                <div class="auth-links text-center mt-3">
+                    <a href="#" class="auth-link">Esqueci minha senha</a>
+                </div>
+            </form>
+
+            <!-- Formulário de Cadastro -->
+            <form id="registerForm" class="auth-form hidden">
+                <input type="hidden" id="origin" value="landing_page">
+                <input type="hidden" id="selected_plan" value="free">
+
+                <div class="form-group">
+                    <label for="fullName" class="form-label">Nome completo</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-user text-muted"></i>
+                        <input type="text" id="fullName" class="form-input" placeholder="Seu nome" required
+                            minlength="3">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail" class="form-label">Email</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-envelope text-muted"></i>
+                        <input type="email" id="email_reg" class="form-input" placeholder="seu@email.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword" class="form-label">Senha</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-lock text-muted"></i>
+                        <input type="password" id="password_reg" class="form-input" placeholder="Mínimo 6 caracteres"
+                            required minlength="6">
+                        <button type="button" class="btn-icon toggle-password" aria-label="Mostrar senha">
+                            <i class="ph ph-eye text-muted"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword" class="form-label">Confirmar senha</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-lock-key text-muted"></i>
+                        <input type="password" id="confirmPassword" class="form-input" placeholder="Repita a senha"
+                            required minlength="6">
+                    </div>
+                    <span id="password-error" class="error-msg hidden">As senhas não coincidem</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg glow-effect auth-submit-btn"
+                    id="registerBtn">
+                    <span class="btn-text">Criar conta</span>
+                    <span class="spinner hidden"><i class="ph ph-spinner-gap spin"></i></span>
+                </button>
+
+                <p class="terms-text text-center mt-3 text-muted" style="font-size: 0.8rem;">
+                    Ao criar conta concorda com os <a href="/termos" class="auth-link text-secondary">Termos</a>.
+                </p>
+            </form>
+
+            <div class="divider">
+                <span>ou</span>
+            </div>
+
+            <button type="button" class="btn btn-outline btn-block btn-google" id="googleLoginBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                        fill="#4285F4" />
+                    <path
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                        fill="#34A853" />
+                    <path
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                        fill="#FBBC05" />
+                    <path
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                        fill="#EA4335" />
+                </svg>
+                Entrar com Google
+            </button>
+        </div>
+    </div>
+    <!-- Scripts Básicos e Lógicas -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/script.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth-ui.js"></script>
+    <script src="js/auth-modal.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/cadastro.js"></script>
+</body>
+
+</html>

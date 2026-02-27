@@ -1,0 +1,337 @@
+/* upgrade.css - Estilos específicos para a página de Checkout / Upgrade */
+
+.upgrade-page {
+    background: radial-gradient(circle at 50% 10%, #1a2a22 0%, var(--bg-dark) 40%);
+    min-height: 100vh;
+}
+
+.upgrade-header {
+    height: 80px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: rgba(10, 10, 12, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.flex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.btn-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition-fast);
+}
+
+.btn-back:hover {
+    color: var(--text-primary);
+    transform: translateX(-4px);
+}
+
+.spacer {
+    width: 120px;
+    /* Para equilibrar o flex-between com o botão Voltar */
+}
+
+/* Main Area */
+.upgrade-main {
+    padding: 64px 0 80px;
+}
+
+.container-sm {
+    max-width: 900px;
+}
+
+.pro-badge-lg {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--neon-green);
+    color: var(--bg-darker);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    box-shadow: 0 0 20px var(--neon-green-glow);
+}
+
+.upgrade-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 16px;
+}
+
+.upgrade-subtitle {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 48px;
+}
+
+/* Card Principal (Grid) */
+.upgrade-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.upgrade-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--bg-card), var(--neon-green), var(--bg-card));
+}
+
+.card-left {
+    flex: 1.2;
+    padding: 48px;
+    border-right: 1px solid var(--border-color);
+    background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.02), transparent);
+}
+
+.card-right {
+    flex: 1;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Benefícios */
+.benefits-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.benefits-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.b-icon {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(0, 255, 136, 0.1);
+    color: var(--neon-green);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.b-text strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 1.05rem;
+}
+
+.b-text p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Checkout Area */
+.checkout-header {
+    text-align: center;
+    border-bottom: 1px solid var(--border-highlight);
+    padding-bottom: 24px;
+}
+
+.plan-name {
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.price-box-mini {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+}
+
+.price-box-mini .currency {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.price-box-mini .amount {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.price-box-mini .period {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* Métodos de Pagamento */
+.pay-method {
+    display: block;
+    cursor: pointer;
+}
+
+.pay-method input {
+    display: none;
+}
+
+.method-box {
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-darker);
+    padding: 16px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition-fast);
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.method-box i {
+    font-size: 24px;
+}
+
+.pay-method input:checked+.method-box {
+    border-color: var(--neon-green);
+    background-color: rgba(0, 255, 136, 0.05);
+    color: var(--text-primary);
+}
+
+.checkout-footer {
+    margin-top: auto;
+}
+
+/* Tela de Processamento */
+.payment-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(5, 5, 6, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: opacity 0.5s;
+}
+
+.success-icon {
+    font-size: 80px;
+    margin-bottom: 24px;
+    animation: scale-in-bounce 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scale-in-bounce {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Pix Falso Scanner */
+.qr-placeholder {
+    width: 200px;
+    height: 200px;
+    background-color: white;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-size: 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--neon-green);
+    box-shadow: 0 0 15px var(--neon-green);
+    animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+    0% {
+        top: 0;
+    }
+
+    50% {
+        top: 100%;
+    }
+
+    100% {
+        top: 0;
+    }
+}
+
+/* Responsivo */
+@media (max-width: 850px) {
+    .upgrade-card {
+        flex-direction: column;
+    }
+
+    .card-left {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 32px 24px;
+    }
+
+    .card-right {
+        padding: 32px 24px;
+    }
+
+    .upgrade-title {
+        font-size: 2.25rem;
+    }
+
+    .spacer {
+        display: none;
+    }
+}
